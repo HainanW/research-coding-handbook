@@ -2,7 +2,7 @@
 
 [English handbook](README.md)
 
-[00 — 总目录](docs/00-Table-of-Content.zh-CN.md) · [双语横向 PDF](docs/print/00-Table-of-Content.zh-CN.pdf) · [英文目录](docs/00-Table-of-Content.md)。
+[00 — 总目录](docs/00-Table-of-Content.zh-CN.md) · [按任务查找：同步技能／更新技能／update skill](docs/00-Table-of-Content.zh-CN.md#task-index) · [双语横向 PDF](docs/print/00-Table-of-Content.zh-CN.pdf) · [英文目录](docs/00-Table-of-Content.md)。
 
 打印目录的“章节／主题”栏占 32% 宽度，补充案例在所属章节下缩进显示。每页顶部保留 30 mm 空白，方便打孔装订。
 
@@ -78,6 +78,8 @@
 - [运行示例](examples/08_python_classes.py) · [英中双语 PDF](docs/print/08-main-python-classes.zh-CN.pdf) · [双语打印 HTML](docs/print/08-main-python-classes.zh-CN.html)。
 
 **09：Codex 技能入门**
+
+- [第 09 章第 6 节：更新已经安装的技能](docs/09-main-codex-skills.zh-CN.md#update-installed-skill)：同步技能、更新技能、update skill；以 Research Coding Handbook 为例，比较来源、备份、更新安装副本、确认生效。
 
 - [英中双语指南](docs/09-main-codex-skills.zh-CN.md)：以本机已安装的手册技能为例，说明什么是 skill、个人级／项目级／内置技能、六种内置技能用途，以及调用和安装方法。
 - 包含可复制的 Codex 请求及简短排错表；安装示例未实际执行。

@@ -8,6 +8,8 @@
 
 <!-- print:omit -->
 [English handbook](../README.md) · [中文手册](../README.zh-CN.md) · [双语 PDF](print/00-Table-of-Content.zh-CN.pdf)
+
+[Find a task / 按任务与关键词查找](#task-index)
 <!-- /print:omit -->
 
 Research Coding Handbook: guides 01–10, the Spyder supplement, chapter 03's worked example, and supplementary Koopman learning materials.
@@ -32,7 +34,7 @@ Select an English title to open the English source, or a Chinese title to open t
 | [**06** Create a GitHub organization](06-main-github-organization.md)<br>[创建 GitHub 组织](06-main-github-organization.zh-CN.md) | Account and organization names, setup, repository ownership, verification.<br>账号与组织名称、创建步骤、仓库归属、结果核对。 |
 | [**07** Conda environments on Windows](07-main-conda-environment.md)<br>[Windows 下的 conda 环境](07-main-conda-environment.zh-CN.md) | Installation checks, environments, VS Code interpreters, reproducible specifications.<br>安装检查、环境创建、VS Code 解释器、可复现环境清单。 |
 | [**08** Python classes and objects](08-main-python-classes.md)<br>[Python 类与对象](08-main-python-classes.zh-CN.md) | Classes, instances, self, initialization, attributes, methods, inheritance and composition.<br>类、实例、self、初始化、属性、方法、继承与组合。 |
-| [**09** Codex skills](09-main-codex-skills.md)<br>[Codex 技能](09-main-codex-skills.zh-CN.md) | Skill basics, installation scope, built-in skills, invocation and installation.<br>技能概念、安装范围、内置技能、调用与安装。 |
+| [**09** Codex skills](09-main-codex-skills.md)<br>[Codex 技能](09-main-codex-skills.zh-CN.md) | Skill basics, scope, invocation, installation and updates.<br>技能概念、范围、调用、安装与更新已安装技能。 |
 | [**10** Imports, annotations and parsing](10-main-python-imports-annotations-parsing.md)<br>[导入、类型标注与解析](10-main-python-imports-annotations-parsing.zh-CN.md) | Imports, future annotations, argparse, `__annotations__`, `__name__`, dunder names, entry points and complete code.<br>导入、延后求值的标注、argparse、`__annotations__`、`__name__`、双下划线、入口判断与完整代码。 |
 
 ## Supplementary reading: Koopman operator / 补充阅读：Koopman 算子
@@ -44,3 +46,18 @@ Select an English title to open the English source, or a Chinese title to open t
 | Days 8–14<br>第 8–14 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_2_Day_8_to_Day_14_Learning_Materials.docx) |
 | Days 15–21<br>第 15–21 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_3_Day_15_to_Day_21_Learning_Materials.docx) |
 | Days 22–30 and final project<br>第 22–30 天及最终项目 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_4_Day_22_to_Day_30_Final_Project_Learning_Materials.docx) |
+
+<a id="task-index"></a>
+
+## Find a task / 我想做什么：任务与关键词索引
+
+Search this page using your own words, then follow the linked guide. Skill updates here mean GitHub → the installed local copy.
+
+用自己的说法在本页搜索，再打开对应指南。这里的“同步技能”指 GitHub → 本机已安装副本。
+
+| Task and search terms<br>想做什么／搜索关键词 | Where to look<br>查哪里 |
+| --- | --- |
+| Upload local changes<br>上传修改、提交、push、同步到 GitHub | [Chapter 04, sections 3–5 / 第 04 章第 3–5 节](04-main-github-manual-push.zh-CN.md)：stage → commit → push → verify / 暂存、提交、推送、核对。 |
+| Download repository updates<br>下载更新、拉取、pull、更新仓库 | [Chapter 04, section 2 / 第 04 章第 2 节](04-main-github-manual-push.zh-CN.md)：get GitHub changes / 获取 GitHub 更新。 |
+| Install a new skill<br>安装技能、install skill、换电脑 | [Chapter 09, section 5 / 第 09 章第 5 节](09-main-codex-skills.zh-CN.md)：first installation / 首次安装。 |
+| Update installed Research Coding Handbook<br>更新已安装技能、同步技能、更新技能、update skill | [Chapter 09, section 6 / 第 09 章第 6 节](09-main-codex-skills.zh-CN.md#update-installed-skill)：compare → back up → update → verify / 比较、备份、更新、确认生效。 |

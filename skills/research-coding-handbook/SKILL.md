@@ -1,6 +1,6 @@
 ---
 name: research-coding-handbook
-description: "Create research-code tutorials, numbered worked examples, and technical reports using Research Coding Handbook conventions: equation-to-code explanations, reproducibility evidence, English/Chinese editions, and printable outputs. Use for handbook-style documentation, not isolated syntax questions or unrelated translation."
+description: "Create research-code tutorials and bilingual reports using Research Coding Handbook conventions. Find handbook procedures by task, including 同步技能、更新技能、update skill for the installed research-coding-handbook skill. Use for handbook documentation and its own skill maintenance, not isolated syntax questions or general installation of unrelated skills."
 ---
 
 # Research Coding Handbook
@@ -13,6 +13,14 @@ Turn an identified research problem or runnable example into an inspectable lear
 - Read applicable repository instructions and the selected code/documents. Inspect current changes before editing; preserve unrelated material. Distinguish updating a handbook chapter from writing a report in another project.
 - Locate the `research-coding-handbook` repository from the user's supplied path or the current workspace. When working there, read its current `AGENTS.md`, `README.md`, and `README.zh-CN.md`; do not treat this skill's snapshot as newer than those files. If the repository is unavailable, use the conventions below without inventing access or scanning unrelated directories.
 - Only use sources in the requested scope. Do not enumerate or ingest technical-library collections, protected company documents, credentials, or business datasets just because they are adjacent to the handbook. A tutorial can use clearly labeled synthetic or textbook inputs.
+
+## Find a handbook task or update this skill
+
+- For questions phrased as goals rather than technical keywords, start with the task index in `docs/00-Table-of-Content.zh-CN.md#task-index` in the located handbook repository. Return the relevant section and a short actionable explanation; a lookup alone does not request a new tutorial or an installation change.
+- Route uploading/downloading repository changes to chapter 04. Route updating the installed Research Coding Handbook skill (同步技能、更新技能、update skill) to `docs/09-main-codex-skills.zh-CN.md#update-installed-skill`. Explain that pulling the repository does not update a separately copied installation.
+- When explicitly asked to update this skill, inspect the active installation and compare it with the requested source. The public source is `HainanW/research-coding-handbook`, directory `skills/research-coding-handbook`. Retrieve only that skill's files and record the source revision; preserve unrelated working-tree changes instead of blindly pulling a dirty repository.
+- Preserve installation-specific changes deliberately. Back up the existing skill outside directories scanned for active skills, then apply the reviewed files and verify their contents. Report the active path, backup location, and whether the installation matches GitHub exactly or includes local improvements. Do not push local improvements to GitHub unless requested.
+- If the handbook repository is unavailable, explain the missing local reference rather than claiming it was read. Use the known source and actual installed path for an explicitly requested update.
 
 ## Write the report
 
@@ -44,7 +52,7 @@ These are defaults for the original handbook, not a command to restructure other
 
 ## Print and handoff
 
-- In the original handbook, reuse `tools/export_print.py` and `tools/print.css`; default to US Letter and black-and-white-friendly styling. Select only the changed sources for export, for example `python tools/export_print.py docs/NN-example-01-topic.md docs/NN-example-01-topic.zh-CN.md`.
+- In the original handbook, reuse `tools/export_print.py` and `tools/print.css`; default to US Letter, black-and-white-friendly styling, and bilingual PDF only. Export only changed bilingual sources, for example `python tools/export_print.py docs/NN-example-01-topic.zh-CN.md`; do not retain new HTML or generate English PDFs unless requested.
 - Check existing environments for Python-Markdown and Chrome/Edge before proposing installation. Missing dependencies are not proof that the report cannot be made; report the gap and stay within authorized environment changes.
 - Inspect the renderer before assuming LaTeX will render. For simple algebra, offline Unicode plus HTML subscripts/superscripts can suffice. For complex mathematics, use an available local math renderer or prepared vector equations; do not silently leave raw TeX or depend on a remote CDN for an offline report.
 - Check local links, both language editions, PDF page size, Chinese glyphs, equation symbols, pagination, and overflow. Visually inspect representative or all pages as appropriate. Explain any missing checks or locked output files.

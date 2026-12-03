@@ -4,6 +4,8 @@
 
 <!-- print:omit -->
 [Handbook / 手册](../README.zh-CN.md) · [Other edition / 另一版本](09-main-codex-skills.md) · [Bilingual PDF / 双语 PDF](print/09-main-codex-skills.zh-CN.pdf)
+
+[Update an installed skill / 同步技能、更新技能、update skill](#update-installed-skill)
 <!-- /print:omit -->
 
 ## 1. What is a skill? / Skill 是什么？
@@ -65,9 +67,9 @@ That is a personal installation for user TQD, not an installation for every Wind
 
 这是 TQD 用户的个人安装，不是所有 Windows 用户共用的安装。`.system` 表示 Codex 提供的内置技能，不代表拥有 Windows 管理员权限。
 
-Current official guidance lists `~/.agents/skills` for personal skills and `<project>/.agents/skills` for project skills; `~` means your home folder. The bundled installer inspected here defaults to `~/.codex/skills`. For an installation, confirm the actual destination and recognition in your client. See [skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+Current official guidance lists `~/.agents/skills` for personal skills and `<project>/.agents/skills` for project skills; `~` means your home folder. The bundled installer inspected here defaults to `~/.codex/skills`. For an installation, confirm the actual destination and recognition in your client. See [skill locations](https://learn.chatgpt.com/docs/build-skills#where-to-save-skills).
 
-当前官方说明将个人技能放在 `~/.agents/skills`，项目技能放在 `<项目>/.agents/skills`；`~` 表示用户主目录。本次检查的内置安装器默认使用 `~/.codex/skills`。安装时应核对实际位置，以及客户端是否识别。参见[技能位置说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+当前官方说明将个人技能放在 `~/.agents/skills`，项目技能放在 `<项目>/.agents/skills`；`~` 表示用户主目录。本次检查的内置安装器默认使用 `~/.codex/skills`。安装时应核对实际位置，以及客户端是否识别。参见[技能位置说明](https://learn.chatgpt.com/docs/build-skills#where-to-save-skills)。
 
 The repository’s [skill source](../skills/research-coding-handbook/SKILL.md) and the installed personal copy are separate files. Updating this repository does not automatically update the installed copy.
 
@@ -114,11 +116,65 @@ After installation, look for it using `$` or `/skills`. If it is missing, restar
 
 安装后，通过 `$` 或 `/skills` 查找；未出现时，重启 Codex 再检查。让助手报告读取路径，可进一步确认识别情况。参见[官方安装说明](https://learn.chatgpt.com/docs/build-skills#install-curated-skills-for-local-use)。
 
-For an update, compare the installed copy with the source and preserve local edits before replacing it. Creating your own workflow is a separate task for `$skill-creator`.
+Already installed? Use section 6 to update it. Creating your own workflow is a separate task for `$skill-creator`.
 
-更新时，先比较已安装版本与源文件，保留自己的修改后再替换。若要制作自己的流程，则使用 `$skill-creator`。
+已经安装过？按第 6 节更新。若要制作自己的流程，则使用 `$skill-creator`。
 
-## 6. Quick checks / 遇到问题先查什么？
+<a id="update-installed-skill"></a>
+
+## 6. Update skill / 更新已经安装的技能（同步技能、更新技能）
+
+**Find this task with:** sync skill, update skill, Research Coding Handbook. This section means downloading skill updates from GitHub and updating the installed copy, not uploading local edits.
+
+**搜索关键词：同步技能、更新技能、update skill、Research Coding Handbook。** 本节说的是从 GitHub 获取技能更新，并更新本机安装副本；不是把本地修改上传。
+
+There are three locations. **A repository update and an installed-skill update are separate actions.**
+
+先分清三个位置。**更新仓库和更新已安装技能，是两个动作。**
+
+| Location<br>位置 | What it contains<br>保存什么 |
+| --- | --- |
+| GitHub: `HainanW/research-coding-handbook` | Published source under `skills/research-coding-handbook/`.<br>已发布的技能源文件，位于该仓库的 `skills/research-coding-handbook/`。 |
+| Local repository<br>电脑上的手册仓库 | A local copy of that source directory, possibly with unpublished edits.<br>同一目录的本地副本，也可能含尚未上传的修改。 |
+| Installed skill<br>已安装技能 | The copy Codex actually reads; on this machine it is under `C:\Users\TQD\.codex\skills\research-coding-handbook`.<br>Codex 实际读取的副本；本机使用上述路径。 |
+
+1. **Get the desired source.** Check the repository with `git status` first. If it is clean, follow chapter 04 to pull updates. If it has pending edits, handle them first or download only the skill into a separate temporary folder for comparison. Updating the skill does not require uploading all your local work.
+
+    **获取目标版本。** 先用 `git status` 检查仓库。工作区干净时，按第 04 章拉取更新；有待提交修改时，先处理修改，或只把技能下载到另一个临时文件夹中比较。更新技能不需要把你所有本地工作一起上传。
+
+2. **Compare and back up.** Compare the source with the installed folder. Keep a dated backup outside the active skill directories, and decide which personal changes to retain. Do not overwrite first and compare later.
+
+    **比较并备份。** 比较源文件与安装目录；在技能加载目录之外保存带日期的备份，并确定要保留哪些个人修改。不要先覆盖，再检查差异。
+
+3. **Update the installed files.** Apply the reviewed skill files, including supporting files such as `agents/openai.yaml`. Merely running `git pull` in the handbook repository does not perform this step. The installer's “destination already exists” message means it has not replaced the old installation.
+
+    **更新安装副本。** 将确认后的技能文件更新到安装目录，包括 `agents/openai.yaml` 等配套文件。只在手册仓库里运行 `git pull`，不会完成这一步。安装器若提示“目标已存在”，表示它没有替你覆盖旧安装。
+
+4. **Verify the result.** Compare installed files with the chosen source and ask Codex which `SKILL.md` path it reads. Codex detects skill changes automatically; if the update is not visible, restart it. See [official skill guidance](https://learn.chatgpt.com/docs/build-skills).
+
+    **确认生效。** 核对安装文件与目标版本是否一致，并询问 Codex 实际读取的 `SKILL.md` 路径。Codex 会自动检测技能变化；如果没有体现更新，再重启。参见上面的官方技能说明。
+
+Example request for the Codex chat box:
+
+可以在 Codex 聊天框这样提出请求：
+
+```text
+$research-coding-handbook
+Update the installed research-coding-handbook skill from
+HainanW/research-coding-handbook, skills/research-coding-handbook.
+Compare and back up the installed copy first; preserve personal edits.
+Report the source revision, installed path, and verification result.
+```
+
+```text
+$research-coding-handbook
+更新已安装的 Research Coding Handbook 技能。
+来源：HainanW/research-coding-handbook 的 skills/research-coding-handbook。
+先比较并备份，保留个人修改。
+完成后告诉我来源版本、安装位置和核对结果。
+```
+
+## 7. Quick checks / 遇到问题先查什么？
 
 | Symptom<br>现象 | First check<br>先检查 |
 | --- | --- |
@@ -126,6 +182,6 @@ For an update, compare the installed copy with the source and preserve local edi
 | Wrong behavior or an old version<br>行为不符或版本旧 | Ask which SKILL.md path was loaded.<br>询问实际读取的 SKILL.md 路径。 |
 | Python import fails<br>Python 导入报错 | Check the interpreter and package; the skill folder does not install it.<br>检查解释器和软件包；技能文件夹不会替你安装依赖。 |
 
-Checked on 2026-10-09 against official documentation and local skill files. The handbook skill was available in this session. This edit reorganized the tutorial only; the installation prompts above were not executed.
+Skill locations and update guidance checked on 2026-12-03. The six built-in skills in section 4 are a historical inventory from 2026-10-09. The prompts above are examples; use the actual update report to identify which source and installation were changed.
 
-核对日期：2026-10-09，依据官方文档与本机技能文件。当前会话可使用手册技能。本次只重整教程，没有执行上面的安装请求。
+技能位置与更新流程核对日期：2026-12-03。第 4 节的六项内置技能是 2026-10-09 的历史清单。上面的请求是示例；具体更新了哪个来源和安装副本，以实际更新报告为准。

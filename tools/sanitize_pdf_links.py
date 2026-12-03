@@ -40,6 +40,13 @@ def sanitize(source, destination, source_root, repository_base_url):
                 local_path = Path(normalized)
                 if not local_path.is_absolute():
                     local_path = source.parent / local_path
+                # Chrome/PyMuPDF can keep a section fragment inside `file`.
+                # Prefer a real filename containing '#' if it exists.
+                if not local_path.is_file() and "#" in normalized:
+                    path_text, _, section = str(local_path).partition("#")
+                    if Path(path_text).is_file():
+                        local_path = Path(path_text)
+                        fragment = fragment or section
                 relative = local_path.resolve().relative_to(source_root.resolve())
                 if not (source_root / relative).is_file():
                     raise ValueError(f"Link target is missing: {relative}")
