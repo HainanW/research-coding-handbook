@@ -12,9 +12,9 @@
 [Find a task / 按任务与关键词查找](#task-index)
 <!-- /print:omit -->
 
-Research Coding Handbook: guides 01–10, the Spyder supplement, chapter 03's worked example, and supplementary Koopman learning materials.
+Research Coding Handbook: guides 01–10, the Spyder supplement, chapter 03's worked example.
 
-科研编程手册总目录：01–10 主教程、Spyder 补充资料、第 03 章补充案例，以及 Koopman 学习资料。
+科研编程手册总目录：01–10 主教程、Spyder 补充资料、第 03 章补充案例。
 
 Select an English title to open the English source, or a Chinese title to open the paired English–Chinese edition. Each chapter PDF has its own page numbers.
 
@@ -36,16 +36,6 @@ Select an English title to open the English source, or a Chinese title to open t
 | [**08** Python classes and objects](08-main-python-classes.md)<br>[Python 类与对象](08-main-python-classes.zh-CN.md) | Classes, instances, self, initialization, attributes, methods, inheritance and composition.<br>类、实例、self、初始化、属性、方法、继承与组合。 |
 | [**09** Codex skills](09-main-codex-skills.md)<br>[Codex 技能](09-main-codex-skills.zh-CN.md) | Skill basics, scope, invocation, installation and updates.<br>技能概念、范围、调用、安装与更新已安装技能。 |
 | [**10** Imports, annotations and parsing](10-main-python-imports-annotations-parsing.md)<br>[导入、类型标注与解析](10-main-python-imports-annotations-parsing.zh-CN.md) | Imports, future annotations, argparse, `__annotations__`, `__name__`, dunder names, entry points and complete code.<br>导入、延后求值的标注、argparse、`__annotations__`、`__name__`、双下划线、入口判断与完整代码。 |
-
-## Supplementary reading: Koopman operator / 补充阅读：Koopman 算子
-
-| Learning period<br>学习阶段 | File<br>资料 |
-| --- | --- |
-| Day 1<br>第 1 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Day_1_Learning_Materials.docx) |
-| Days 2–7<br>第 2–7 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Day_2_to_Day_7_Learning_Materials.docx) |
-| Days 8–14<br>第 8–14 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_2_Day_8_to_Day_14_Learning_Materials.docx) |
-| Days 15–21<br>第 15–21 天 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_3_Day_15_to_Day_21_Learning_Materials.docx) |
-| Days 22–30 and final project<br>第 22–30 天及最终项目 | [Learning materials / 学习资料 (DOCX)](../Koopman_Operator_Week_4_Day_22_to_Day_30_Final_Project_Learning_Materials.docx) |
 
 <a id="task-index"></a>
 

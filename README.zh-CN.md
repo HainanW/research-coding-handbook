@@ -6,7 +6,7 @@
 
 打印目录的“章节／主题”栏占 32% 宽度，补充案例在所属章节下缩进显示。每页顶部保留 30 mm 空白，方便打孔装订。
 
-总目录列出十篇主教程、第 01 章 Spyder 补充资料、第 03 章补充案例和 Koopman 学习资料，章节标题链接到对应源文件。默认批量打印导出已包含本目录。
+总目录列出十篇主教程、第 01 章 Spyder 补充资料、第 03 章补充案例，章节标题链接到对应源文件。默认批量打印导出已包含本目录。
 
 科研编程手册：记录从研究问题、数学模型到可靠代码、可复现实验和论文结果的实践方法。
 
@@ -55,7 +55,9 @@
 
 **04：GitHub 手动同步（Manual GitHub sync）**
 
-- [双语指南](docs/04-main-github-manual-push.zh-CN.md) · [英中双语 PDF](docs/print/04-main-github-manual-push.zh-CN.pdf) · [双语打印 HTML](docs/print/04-main-github-manual-push.zh-CN.html)。包含在 VS Code 中打开 PowerShell、确认项目目录的逐步操作和缩略截图，可通过图注链接查看原尺寸图片。 另含 `git pull --ff-only` 的原文解释、快进与分叉示意，以及 `origin main` 的含义。
+- [3.3：用 .gitignore 忽略本地文件](docs/04-main-github-manual-push.zh-CN.md#section-3-3)：规则写法、核对命令，以及已被 Git 跟踪的文件如何处理。
+
+- [双语指南](docs/04-main-github-manual-push.zh-CN.md) · [英中双语 PDF](docs/print/04-main-github-manual-push.zh-CN.pdf) · [双语打印 HTML](docs/print/04-main-github-manual-push.zh-CN.html)。包含在 VS Code 中打开 PowerShell、确认项目目录的逐步操作和缩略截图，可通过图注链接查看原尺寸图片。 另含 `git pull --ff-only` 的原文解释、快进与分叉示意，以及 `origin main` 的含义。 第 2 节解释“干净工作区”，第 3.1 节用操作表区分保存、暂存、提交和推送，并说明 VS Code 的暂存按钮。 第 2.2 节补充分叉后的合并、冲突处理和推送；第 3.2 节演示 `git add` 后填写一个或多个文件路径。 第 8 节记录后续练习：不用 AI，手动暂存、提交、推送并核对 GitHub。 新增章内目录、1.3 换电脑下载与 4.1 推送更新的 Codex / Claude Code 提示词；可执行命令框首行标明 PowerShell。 各主节末尾列出相关参考资料，文末保留完整参考资料汇总。
 
 **05：Python 双下划线方法（Dunder methods）**
 

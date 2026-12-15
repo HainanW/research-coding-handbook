@@ -6,7 +6,7 @@
 
 The printed contents uses a narrower chapter/topic column (32%) and indents worked examples beneath their parent chapter. Each page leaves a clear 30 mm top margin for hole punching.
 
-The contents list all ten guides, the chapter 01 Spyder supplement, the chapter 03 worked example, and Koopman reading materials. Chapter titles link to their sources. The default print export includes this table of contents.
+The contents list all ten guides, the chapter 01 Spyder supplement, the chapter 03 worked example. Chapter titles link to their sources. The default print export includes this table of contents.
 
 A practical handbook for turning research questions and mathematical models into reliable code, reproducible experiments, and publication results.
 
@@ -90,14 +90,11 @@ This repository collects recurring programming practices, workflows, and templat
 
 Reusable handbook-writing skill: [research-coding-handbook](skills/research-coding-handbook/SKILL.md). Its source captures reporting conventions, not the handbook's entire document collection. Once installed as a personal skill, invoke `$research-coding-handbook` with the target code, destination, and requested formats; this does not authorize uploads or Git pushes.
 
-## GitHub Sync and Koopman Learning Materials
+## GitHub Sync
 
-- [04. Manual GitHub sync guide (sanitized, English)](docs/04-main-github-manual-push.md) · [PDF](docs/print/04-main-github-manual-push.pdf). Includes step-by-step instructions and a compact screenshot, with a link to the full image, for opening PowerShell in VS Code and confirming the project directory. Also explains `git pull --ff-only`, with fast-forward and diverged-history examples and the meaning of `origin main`.
-- [Koopman operator: Day 1](Koopman_Operator_Day_1_Learning_Materials.docx).
-- [Koopman operator: Days 2–7](Koopman_Operator_Day_2_to_Day_7_Learning_Materials.docx).
-- [Koopman operator: Days 8–14](Koopman_Operator_Week_2_Day_8_to_Day_14_Learning_Materials.docx).
-- [Koopman operator: Days 15–21](Koopman_Operator_Week_3_Day_15_to_Day_21_Learning_Materials.docx).
-- [Koopman operator: Days 22–30 and final project](Koopman_Operator_Week_4_Day_22_to_Day_30_Final_Project_Learning_Materials.docx).
+- [04, section 3.3: .gitignore](docs/04-main-github-manual-push.md#section-3-3): local-only files, ignore patterns, verification, and files already tracked by Git.
+
+- [04. Manual GitHub sync guide (sanitized, English)](docs/04-main-github-manual-push.md) · [PDF](docs/print/04-main-github-manual-push.pdf). Includes step-by-step instructions and a compact screenshot, with a link to the full image, for opening PowerShell in VS Code and confirming the project directory. Also explains `git pull --ff-only`, with fast-forward and diverged-history examples and the meaning of `origin main`. Includes a chapter contents list, Codex / Claude Code prompts for cloning (1.3) and pushing (4.1), and PowerShell labels on executable command blocks. References appear at each main section end, with a complete list at the end of the guide.
 
 The original internal push guides are kept locally and excluded from Git. Only their sanitized edition is published.
 
