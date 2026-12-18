@@ -27,11 +27,13 @@ DEFAULT_DOCS = (
     "docs/02-main-markdown-images.md",
     "docs/03-main-python-data-types.md",
     "docs/03-example-01-mo-book-production.md",
+    "docs/03-example-02-lotsizing.md",
     "docs/04-main-github-manual-push.md",
     "docs/05-main-python-dunder.md",
     "docs/06-main-github-organization.md",
     "docs/07-main-conda-environment.md",
     "docs/08-main-python-classes.md",
+    "docs/08-01-Example 1 - Attributes and calls.md",
     "docs/09-main-codex-skills.md",
     "docs/10-main-python-imports-annotations-parsing.md",
 )

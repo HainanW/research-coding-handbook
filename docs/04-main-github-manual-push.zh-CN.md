@@ -8,9 +8,9 @@
 [英中双语 PDF / Bilingual PDF](print/04-main-github-manual-push.zh-CN.pdf)
 <!-- /print:omit -->
 
-Updated: 2026-12-15
+Updated: 2026-12-18
 
-更新日期：2026-12-15
+更新日期：2026-12-18
 
 This edition omits internal project names, organization details, and dedicated environment names. The walkthrough and supplied screenshot retain this handbook's local folder path to make the steps concrete; use your own checkout path on another computer. The original internal Markdown and PDF guides remain local and are excluded from Git commits.
 
@@ -24,6 +24,7 @@ The example repository is `HainanW/research-coding-handbook`. GitHub stores file
 
 - [1. Open the repository and check the remote](#section-1)<br>[1. 进入仓库并确认远程地址](#section-1) · [1.3. Download on another computer / 换电脑下载与 AI 提示词](#section-1-3)
 - [2. Get updates from GitHub](#section-2)<br>[2. 获取 GitHub 更新](#section-2) · [2.1. Fast-forward / 快进](#section-2-1) · [2.2. Merge / 合并分叉](#section-2-2)
+    - [2.3. GitHub → this computer: commands and AI prompt / 云端更新到本地：命令与提示词](#section-2-3)
 - [3. Review, stage, and commit](#section-3)<br>[3. 检查、暂存与提交](#section-3) · [3.1. Save vs. stage / 保存与暂存](#section-3-1) · [3.2. Review / 提交前检查](#section-3-2)
     - [3.3. Keep local files out of Git with .gitignore / 用 .gitignore 忽略本地文件](#section-3-3)
 - [4. Push to GitHub](#section-4)<br>[4. 推送到 GitHub](#section-4) · [4.1. Codex / Claude Code prompt / 推送提示词](#section-4-1)
@@ -330,8 +331,90 @@ If you cannot decide how to resolve the conflict, `git merge --abort` cancels th
 git push origin main
 ```
 
-**Section references:** [Git pull](https://git-scm.com/docs/git-pull) · [Git merge](https://git-scm.com/docs/git-merge).<br>
-**本节参考资料：** [拉取更新](https://git-scm.com/docs/git-pull) · [合并与冲突处理](https://git-scm.com/docs/git-merge)。
+<a id="section-2-3"></a>
+
+### 2.3. GitHub → this computer: commands and AI prompt / 云端更新到本地：命令与提示词
+
+Use this workflow when the repository already exists on your computer and you want its published updates. For a first download, use `git clone` in section 1.3. Pulling updates repository files; it does not update a separately installed skill (chapter 09).
+
+电脑上已经有这个仓库、希望获取 GitHub 上已发布的更新时，按本节操作。首次下载用第 1.3 节的 `git clone`。拉取更新的是仓库文件；单独安装的 skill 要按第 09 章更新。
+
+**1. Check the folder and local work.** Replace the example path with your actual folder. Run each command separately and stop on an error.
+
+**1. 检查目录和本地改动。** 把示例路径换成实际文件夹路径。逐条执行，遇到错误先停下。
+
+```powershell
+# PowerShell
+cd "C:\Work\research-coding-handbook"
+git remote -v
+git branch --show-current
+git status
+```
+
+Confirm that `origin` points to `HainanW/research-coding-handbook`, the branch is `main`, and the working tree is clean. If files are modified, staged, or untracked, pause and preserve them first: review and commit work that belongs in Git (section 3), or back up unfinished files before deciding how to handle them. Do not discard changes just to make this check pass.
+
+确认 `origin` 指向 `HainanW/research-coding-handbook`、分支是 `main`，且工作区干净。若有已修改、已暂存或未跟踪文件，先保留这些工作：应纳入 Git 的内容可按第 3 节检查后提交；尚未完成的文件先备份，再决定如何处理。不要为了得到“干净工作区”而丢弃修改。
+
+**2. Preview the remote updates.** `fetch` downloads Git history and updates the local record `origin/main`; it does not change your working files. The next command lists remote commits that your current local commit does not contain. No output means there are none at the time of the fetch.
+
+**2. 先看云端有什么更新。** `fetch` 下载 Git 历史并更新本机记录的 `origin/main`，暂不修改你正在编辑的文件。第二条命令列出云端有、当前本地提交尚未包含的提交；没有输出，表示本次获取时没有这类提交。
+
+```powershell
+# PowerShell
+git fetch origin
+git log --oneline HEAD..origin/main
+```
+
+**3. Apply updates and verify.** Only continue while on `main` with the clean state above. `pull` fetches again, then `--ff-only` allows integration only without merging diverged histories. If it fails, stop and follow section 2.2; do not force an overwrite.
+
+**3. 更新本地文件并核对。** 确认仍在 `main` 且工作区干净，再继续。`pull` 会再次获取远程更新，`--ff-only` 要求整合时不需要合并分叉的历史。若失败，停下来按第 2.2 节处理，不强制覆盖。
+
+```powershell
+# PowerShell
+git pull --ff-only origin main
+git status
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+Compare the commit ID printed by `rev-parse` with the ID before `refs/heads/main`. Matching IDs mean the commits agree at that check. If they differ, inspect before proceeding: local commits may be ahead, or GitHub may have changed again. Even `Already up to date` can occur when your local branch is ahead; do not delete those local commits. This download workflow requires no `push`.
+
+比较 `rev-parse` 打印的提交编号与 `refs/heads/main` 前面的编号；相同表示本次核对时双方提交一致。不同则先检查：可能本地有额外提交，也可能 GitHub 刚刚又更新了。本地提交领先时也可能显示 `Already up to date`，不要因此删除本地提交。单纯下载更新不需要 `push`。
+
+**Codex / Claude Code prompt:** open the local repository and paste this into the assistant's conversation. Replace the folder before sending.
+
+**Codex／Claude Code 提示词：** 打开本地仓库，把下面任一版本粘贴到助手对话框；发送前替换文件夹路径。
+
+```text
+Update this existing local repository from GitHub.
+Repository: HainanW/research-coding-handbook; branch: main
+Local folder: C:\Work\research-coding-handbook
+Check the folder, origin, branch, and local changes first.
+Fetch the latest remote state and compare both sides' commits.
+If local edits, a different branch, or diverged histories need attention,
+preserve the work, explain the situation, and ask how to proceed.
+With a clean main and a fast-forward update, pull the remote changes.
+Keep any local-only commits; do not reset, clean, or force an overwrite.
+This task downloads updates only; do not commit or push local work.
+Report changed files, local HEAD, GitHub main, and remaining differences.
+```
+
+```text
+请将 GitHub 上的更新同步到这个已有的本地仓库。
+仓库：HainanW/research-coding-handbook；分支：main
+本地文件夹：C:\Work\research-coding-handbook
+先核对目录、origin、当前分支和本地改动。
+获取远程最新状态，比较双方提交。
+如果有本地改动、当前分支不是 main，或历史已经分叉而需要处理，
+保留现有工作，说明情况并询问我如何处理。
+在 main 工作区干净、可以快进时，拉取远程更新。
+保留本地额外提交，不执行 reset、clean 或强制覆盖。
+本次只下载更新，不提交或推送本地工作。
+完成后报告更新文件、本地 HEAD、GitHub main 编号及剩余差异。
+```
+
+**Section references:** [Git fetch](https://git-scm.com/docs/git-fetch) · [Git pull](https://git-scm.com/docs/git-pull) · [Git merge](https://git-scm.com/docs/git-merge) · [Git ls-remote](https://git-scm.com/docs/git-ls-remote).<br>
+**本节参考资料：** [获取远程历史](https://git-scm.com/docs/git-fetch) · [拉取更新](https://git-scm.com/docs/git-pull) · [合并与冲突处理](https://git-scm.com/docs/git-merge) · [查询远程提交编号](https://git-scm.com/docs/git-ls-remote)。
 
 <a id="section-3"></a>
 
@@ -676,4 +759,5 @@ Daily sequence: pull updates → edit → review and commit → push → verify 
 15. [Git ignore rules / 忽略文件规则](https://git-scm.com/docs/gitignore)
 16. [Git check-ignore / 核对忽略规则](https://git-scm.com/docs/git-check-ignore)
 17. [Git rm: stop tracking with --cached / 用 --cached 停止跟踪](https://git-scm.com/docs/git-rm)
+18. [Git fetch / 获取历史而暂不更新工作文件](https://git-scm.com/docs/git-fetch)
 <!-- /print:omit -->

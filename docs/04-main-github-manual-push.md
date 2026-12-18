@@ -4,7 +4,7 @@
 [Handbook](../README.md) · [English–Chinese edition](04-main-github-manual-push.zh-CN.md) · [Bilingual PDF](print/04-main-github-manual-push.zh-CN.pdf)
 <!-- /print:omit -->
 
-Updated: 2026-12-15
+Updated: 2026-12-18
 
 This edition omits internal project names, organization details, and dedicated environment names. The walkthrough and supplied screenshot retain this handbook's local folder path to make the steps concrete; use your own checkout path on another computer. The original internal Markdown and PDF guides remain local and are excluded from Git commits.
 
@@ -14,6 +14,7 @@ The example repository is `HainanW/research-coding-handbook`. GitHub stores file
 
 - [1. Open the repository and check the remote](#section-1) · [1.3. Download on another computer and AI prompt](#section-1-3)
 - [2. Get updates from GitHub](#section-2) · [2.1. Fast-forward](#section-2-1) · [2.2. Merge diverged histories](#section-2-2)
+    - [2.3. GitHub → this computer: commands and AI prompt](#section-2-3)
 - [3. Review, stage, and commit](#section-3) · [3.1. Save vs. stage](#section-3-1) · [3.2. Review](#section-3-2)
     - [3.3. Keep local files out of Git with .gitignore](#section-3-3)
 - [4. Push to GitHub](#section-4) · [4.1. Codex / Claude Code prompt](#section-4-1)
@@ -225,7 +226,61 @@ If you cannot decide how to resolve the conflict, `git merge --abort` cancels th
 git push origin main
 ```
 
-**Section references:** [Git pull](https://git-scm.com/docs/git-pull) · [Git merge](https://git-scm.com/docs/git-merge).
+<a id="section-2-3"></a>
+
+### 2.3. GitHub → this computer: commands and AI prompt
+
+Use this workflow when the repository already exists on your computer and you want its published updates. For a first download, use `git clone` in section 1.3. Pulling updates repository files; it does not update a separately installed skill (chapter 09).
+
+**1. Check the folder and local work.** Replace the example path with your actual folder. Run each command separately and stop on an error.
+
+```powershell
+# PowerShell
+cd "C:\Work\research-coding-handbook"
+git remote -v
+git branch --show-current
+git status
+```
+
+Confirm that `origin` points to `HainanW/research-coding-handbook`, the branch is `main`, and the working tree is clean. If files are modified, staged, or untracked, pause and preserve them first: review and commit work that belongs in Git (section 3), or back up unfinished files before deciding how to handle them. Do not discard changes just to make this check pass.
+
+**2. Preview the remote updates.** `fetch` downloads Git history and updates the local record `origin/main`; it does not change your working files. The next command lists remote commits that your current local commit does not contain. No output means there are none at the time of the fetch.
+
+```powershell
+# PowerShell
+git fetch origin
+git log --oneline HEAD..origin/main
+```
+
+**3. Apply updates and verify.** Only continue while on `main` with the clean state above. `pull` fetches again, then `--ff-only` allows integration only without merging diverged histories. If it fails, stop and follow section 2.2; do not force an overwrite.
+
+```powershell
+# PowerShell
+git pull --ff-only origin main
+git status
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+Compare the commit ID printed by `rev-parse` with the ID before `refs/heads/main`. Matching IDs mean the commits agree at that check. If they differ, inspect before proceeding: local commits may be ahead, or GitHub may have changed again. Even `Already up to date` can occur when your local branch is ahead; do not delete those local commits. This download workflow requires no `push`.
+
+**Codex / Claude Code prompt:** open the local repository and paste this into the assistant's conversation. Replace the folder before sending.
+
+```text
+Update this existing local repository from GitHub.
+Repository: HainanW/research-coding-handbook; branch: main
+Local folder: C:\Work\research-coding-handbook
+Check the folder, origin, branch, and local changes first.
+Fetch the latest remote state and compare both sides' commits.
+If local edits, a different branch, or diverged histories need attention,
+preserve the work, explain the situation, and ask how to proceed.
+With a clean main and a fast-forward update, pull the remote changes.
+Keep any local-only commits; do not reset, clean, or force an overwrite.
+This task downloads updates only; do not commit or push local work.
+Report changed files, local HEAD, GitHub main, and remaining differences.
+```
+
+**Section references:** [Git fetch](https://git-scm.com/docs/git-fetch) · [Git pull](https://git-scm.com/docs/git-pull) · [Git merge](https://git-scm.com/docs/git-merge) · [Git ls-remote](https://git-scm.com/docs/git-ls-remote).
 
 <a id="section-3"></a>
 
@@ -474,4 +529,5 @@ Daily sequence: pull updates → edit → review and commit → push → verify 
 15. [Git ignore rules](https://git-scm.com/docs/gitignore)
 16. [Git check-ignore](https://git-scm.com/docs/git-check-ignore)
 17. [Git rm: stop tracking with --cached](https://git-scm.com/docs/git-rm)
+18. [Git fetch: download history without updating working files](https://git-scm.com/docs/git-fetch)
 <!-- /print:omit -->

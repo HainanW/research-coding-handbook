@@ -1,0 +1,81 @@
+{
+  "executed_at_utc": "2026-10-09T19:02:29.689746+00:00",
+  "source": "examples/03_example_02_lotsizing.py",
+  "source_sha256": "04d1cc64b651ab96dc447faad5b14908e0d39983534aaa991233dae3e1349a37",
+  "python": "3.12.13",
+  "pyomo": "6.10.1",
+  "highs": "1.15.1",
+  "solver": "appsi_highs",
+  "solver_options": "defaults",
+  "status": "ok",
+  "termination": "optimal",
+  "lower_bound": 22.63,
+  "upper_bound": 22.63,
+  "check_tolerance": 1e-07,
+  "max_constraint_violation": 2.220446049250313e-16,
+  "objective_independently_recomputed": 22.63,
+  "inputs": {
+    "i0": 5.0,
+    "c": 4.6,
+    "h_pos": 0.7,
+    "h_neg": 1.2,
+    "P": 5.0,
+    "d": {
+      "1": 5.0,
+      "2": 7.0,
+      "3": 6.2,
+      "4": 3.1,
+      "5": 1.7
+    }
+  },
+  "rows": [
+    {
+      "t": 1,
+      "d": 5.0,
+      "x": 3.0,
+      "y": 1.0,
+      "i": 3.0,
+      "i_pos": 3.0,
+      "i_neg": 0.0
+    },
+    {
+      "t": 2,
+      "d": 7.0,
+      "x": 5.0,
+      "y": 1.0,
+      "i": 1.0,
+      "i_pos": 1.0,
+      "i_neg": 0.0
+    },
+    {
+      "t": 3,
+      "d": 6.2,
+      "x": 5.0,
+      "y": 1.0,
+      "i": -0.20000000000000018,
+      "i_pos": 0.0,
+      "i_neg": 0.20000000000000018
+    },
+    {
+      "t": 4,
+      "d": 3.1,
+      "x": 5.0,
+      "y": 1.0,
+      "i": 1.7,
+      "i_pos": 1.7,
+      "i_neg": 0.0
+    },
+    {
+      "t": 5,
+      "d": 1.7,
+      "x": 0.0,
+      "y": 0.0,
+      "i": 0.0,
+      "i_pos": 0.0,
+      "i_neg": 0.0
+    }
+  ],
+  "original_stdout": "Period: 1, Prod. Amount: 3.0\nPeriod: 2, Prod. Amount: 5.0\nPeriod: 3, Prod. Amount: 5.0\nPeriod: 4, Prod. Amount: 5.0\nPeriod: 5, Prod. Amount: 0.0\n",
+  "execution": "Original script via runpy, then second solve to retain status",
+  "checks": "balances, split, capacity, domains, objective, solver bounds"
+}

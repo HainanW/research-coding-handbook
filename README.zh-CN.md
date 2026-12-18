@@ -6,7 +6,7 @@
 
 打印目录的“章节／主题”栏占 32% 宽度，补充案例在所属章节下缩进显示。每页顶部保留 30 mm 空白，方便打孔装订。
 
-总目录列出十篇主教程、第 01 章 Spyder 补充资料、第 03 章补充案例，章节标题链接到对应源文件。默认批量打印导出已包含本目录。
+总目录列出十篇主教程、第 01 章 Spyder 补充资料、第 03、08 章补充案例，章节标题链接到对应源文件。默认批量打印导出已包含本目录。
 
 科研编程手册：记录从研究问题、数学模型到可靠代码、可复现实验和论文结果的实践方法。
 
@@ -53,7 +53,14 @@
   - [可运行案例](examples/03_example_01_mo_book_production.py) · [验证脚本](examples/verify_03_example_01.py) · [运行记录](examples/results/03-example-01-mo-book-production-verification.json)。
   - 教材 LP，不是工厂 MILP 或滚动计划实现；讲解符号变量、字典、Series/DataFrame，并独立核对数值结果。
 
+- **Example 2：Pyomo 批量生产计划——新手讲解**
+  - [英文版](docs/03-example-02-lotsizing.md) · [英中双语版](docs/03-example-02-lotsizing.zh-CN.md) · [双语 PDF](docs/print/03-example-02-lotsizing.zh-CN.pdf)。
+  - [可运行示例](examples/03_example_02_lotsizing.py) · [核验脚本](examples/verify_03_example_02.py) · [运行记录](examples/results/03-example-02-lotsizing-verification.json)。
+  - 五期 MILP：库存平衡、大 M、索引变量与字典的区别、Debug Console 命令，以及独立核对的成本 22.63。
+
 **04：GitHub 手动同步（Manual GitHub sync）**
+
+- [2.3：将 GitHub 更新同步到本地](docs/04-main-github-manual-push.zh-CN.md#section-2-3)：PowerShell 操作步骤，以及可复制的 Codex／Claude Code 提示词。
 
 - [3.3：用 .gitignore 忽略本地文件](docs/04-main-github-manual-push.zh-CN.md#section-3-3)：规则写法、核对命令，以及已被 Git 跟踪的文件如何处理。
 
@@ -79,6 +86,10 @@
 - [双语指南](docs/08-main-python-classes.zh-CN.md)：类、实例、`self`、初始化、属性、方法，以及各自保存数据的实验记录对象。
 - [运行示例](examples/08_python_classes.py) · [英中双语 PDF](docs/print/08-main-python-classes.zh-CN.pdf) · [双语打印 HTML](docs/print/08-main-python-classes.zh-CN.html)。
 
+- **08-01 · Example 1：属性、调用与打印**
+  - [双语说明](<docs/08-01-Example 1 - Attributes and calls.zh-CN.md>) · [英文版](<docs/08-01-Example 1 - Attributes and calls.md>) · [双语 PDF](<docs/print/08-01-Example 1 - Attributes and calls.zh-CN.pdf>)。
+  - [运行小例子](<examples/08-01-Example 1 - Attributes and calls.py>)：区分 `.value`、方法调用、`print(...)`，附 Pyomo 对照。
+
 **09：Codex 技能入门**
 
 - [第 09 章第 6 节：更新已经安装的技能](docs/09-main-codex-skills.zh-CN.md#update-installed-skill)：同步技能、更新技能、update skill；以 Research Coding Handbook 为例，比较来源、备份、更新安装副本、确认生效。
@@ -101,7 +112,7 @@
 
 今后默认只生成 **US Letter（8.5 × 11 英寸）英中双语 PDF**，版式适合黑白打印。英文与双语 Markdown 仍同步维护。已发布的英文 PDF 和 HTML 保留，但不随日常更新自动重新生成。
 
-运行 `python tools/export_print.py` 导出双语总目录、01–10 主教程、01-SI Spyder 补充资料和第 03 章 Example 1。只更新某一篇时，例如运行 `python tools/export_print.py docs/00-Table-of-Content.zh-CN.md`。导出器读取已有双语源文件，不负责翻译；HTML 仅作临时渲染文件，完成后删除。
+运行 `python tools/export_print.py` 导出双语总目录、01–10 主教程、01-SI Spyder 补充资料、第 03 章 Example 1–2 和第 08 章 Example 1。只更新某一篇时，例如运行 `python tools/export_print.py docs/00-Table-of-Content.zh-CN.md`。导出器读取已有双语源文件，不负责翻译；HTML 仅作临时渲染文件，完成后删除。
 
 使用已有且装有 Python-Markdown 的 Python 环境，以及 Chrome 或 Edge。样式表为 `tools/print.css`，PDF 输出到 `docs/print/`。`--bilingual` 仍兼容；仅在明确需要额外格式时，使用 `--english` 导出英文 PDF，或使用 `--html` 保留打印 HTML。
 
@@ -185,6 +196,8 @@ research-coding-handbook/
 │   ├── 07-main-conda-environment.zh-CN.md
 │   ├── 08-main-python-classes.md
 │   ├── 08-main-python-classes.zh-CN.md
+│   ├── 08-01-Example 1 - Attributes and calls.md
+│   ├── 08-01-Example 1 - Attributes and calls.zh-CN.md
 │   ├── 09-main-codex-skills.md
 │   ├── 09-main-codex-skills.zh-CN.md
 │   ├── 10-main-python-imports-annotations-parsing.md
@@ -200,6 +213,7 @@ research-coding-handbook/
 │   ├── verify_03_example_01.py
 │   ├── 05_dunder_methods.py
 │   ├── 08_python_classes.py
+│   ├── 08-01-Example 1 - Attributes and calls.py
 │   └── 10_python_annotations_and_parsing.py
 ├── tools/                              # 打印导出器与样式表
 ├── skills/                             # 可复用的手册写作技能源码

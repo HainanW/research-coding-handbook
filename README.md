@@ -6,7 +6,7 @@
 
 The printed contents uses a narrower chapter/topic column (32%) and indents worked examples beneath their parent chapter. Each page leaves a clear 30 mm top margin for hole punching.
 
-The contents list all ten guides, the chapter 01 Spyder supplement, the chapter 03 worked example. Chapter titles link to their sources. The default print export includes this table of contents.
+The contents list all ten guides, the chapter 01 Spyder supplement, the chapter 03 and 08 worked examples. Chapter titles link to their sources. The default print export includes this table of contents.
 
 A practical handbook for turning research questions and mathematical models into reliable code, reproducible experiments, and publication results.
 
@@ -54,6 +54,11 @@ This repository collects recurring programming practices, workflows, and templat
   - [Runnable example](examples/03_example_01_mo_book_production.py) · [Verification script](examples/verify_03_example_01.py) · [Run record](examples/results/03-example-01-mo-book-production-verification.json).
   - Textbook LP, not a factory MILP or a rolling-horizon implementation; includes symbolic variables, dictionaries, Series/DataFrame, and independently checked results.
 
+- **Example 2: Lot sizing with Pyomo — beginner walkthrough**
+  - [English guide](docs/03-example-02-lotsizing.md) · [English–Chinese guide](docs/03-example-02-lotsizing.zh-CN.md) · [Bilingual PDF](docs/print/03-example-02-lotsizing.zh-CN.pdf).
+  - [Runnable example](examples/03_example_02_lotsizing.py) · [Verification](examples/verify_03_example_02.py) · [Run record](examples/results/03-example-02-lotsizing-verification.json).
+  - Five-period MILP: inventory balance, Big-M, indexed variables versus dictionaries, Debug Console commands, and independently checked cost 22.63.
+
 **05. Python dunder methods and special names**
 
 - [Read the guide](docs/05-main-python-dunder.md): special methods, a profit container, and the `__name__` entry-point guard.
@@ -74,6 +79,10 @@ This repository collects recurring programming practices, workflows, and templat
 - [Read the guide](docs/08-main-python-classes.md): classes, instances, `self`, initialization, attributes, methods, and independent experiment records.
 - [Run the example](examples/08_python_classes.py) · [PDF](docs/print/08-main-python-classes.pdf) · [Print HTML](docs/print/08-main-python-classes.html).
 
+- **08-01 · Example 1: Attributes, calls, and printing**
+  - [English guide](<docs/08-01-Example 1 - Attributes and calls.md>) · [English–Chinese edition](<docs/08-01-Example 1 - Attributes and calls.zh-CN.md>) · [Bilingual PDF](<docs/print/08-01-Example 1 - Attributes and calls.zh-CN.pdf>).
+  - [Run the small example](<examples/08-01-Example 1 - Attributes and calls.py>): attribute access, method calls, printing, and an optional Pyomo comparison.
+
 **09. Codex skills: a beginner’s guide**
 
 - [Read the guide](docs/09-main-codex-skills.md): use the installed handbook skill to learn personal/project/built-in scope, six built-in skill roles, invocation and installation.
@@ -92,6 +101,8 @@ Reusable handbook-writing skill: [research-coding-handbook](skills/research-codi
 
 ## GitHub Sync
 
+- [04, section 2.3: GitHub → local](docs/04-main-github-manual-push.md#section-2-3): PowerShell commands and a copyable Codex / Claude Code prompt for updating an existing local repository.
+
 - [04, section 3.3: .gitignore](docs/04-main-github-manual-push.md#section-3-3): local-only files, ignore patterns, verification, and files already tracked by Git.
 
 - [04. Manual GitHub sync guide (sanitized, English)](docs/04-main-github-manual-push.md) · [PDF](docs/print/04-main-github-manual-push.pdf). Includes step-by-step instructions and a compact screenshot, with a link to the full image, for opening PowerShell in VS Code and confirming the project directory. Also explains `git pull --ff-only`, with fast-forward and diverged-history examples and the meaning of `origin main`. Includes a chapter contents list, Codex / Claude Code prompts for cloning (1.3) and pushing (4.1), and PowerShell labels on executable command blocks. References appear at each main section end, with a complete list at the end of the guide.
@@ -102,7 +113,7 @@ The original internal push guides are kept locally and excluded from Git. Only t
 
 The default print output is now **English–Chinese PDF only**, on US Letter paper (8.5 × 11 inches), with black-and-white-friendly styling. English and bilingual Markdown sources are still maintained together. Previously published English PDFs and HTML files remain available, but are not automatically regenerated.
 
-Run `python tools/export_print.py` to export the bilingual contents, guides 01–10, the 01-SI Spyder supplement, and chapter 03's Example 1. For one document, run `python tools/export_print.py docs/00-Table-of-Content.zh-CN.md`. The exporter reads the existing bilingual source; it does not translate. HTML is created temporarily for rendering and removed afterward.
+Run `python tools/export_print.py` to export the bilingual contents, guides 01–10, the 01-SI Spyder supplement, chapter 03 Examples 1–2, and chapter 08 Example 1. For one document, run `python tools/export_print.py docs/00-Table-of-Content.zh-CN.md`. The exporter reads the existing bilingual source; it does not translate. HTML is created temporarily for rendering and removed afterward.
 
 Use an existing Python environment with Python-Markdown and Chrome or Edge. The stylesheet is `tools/print.css`; PDFs go to `docs/print/`. `--bilingual` remains supported. Only when an additional format is explicitly wanted, use `--english` for an English PDF or `--html` to retain print HTML.
 
@@ -186,6 +197,8 @@ research-coding-handbook/
 │   ├── 07-main-conda-environment.zh-CN.md
 │   ├── 08-main-python-classes.md
 │   ├── 08-main-python-classes.zh-CN.md
+│   ├── 08-01-Example 1 - Attributes and calls.md
+│   ├── 08-01-Example 1 - Attributes and calls.zh-CN.md
 │   ├── 09-main-codex-skills.md
 │   ├── 09-main-codex-skills.zh-CN.md
 │   ├── 10-main-python-imports-annotations-parsing.md
@@ -201,6 +214,7 @@ research-coding-handbook/
 │   ├── verify_03_example_01.py
 │   ├── 05_dunder_methods.py
 │   ├── 08_python_classes.py
+│   ├── 08-01-Example 1 - Attributes and calls.py
 │   └── 10_python_annotations_and_parsing.py
 ├── tools/         # Print exporter and stylesheet
 ├── skills/        # Reusable handbook-writing skill source
